@@ -54,10 +54,10 @@ void ConfigureServices(IServiceCollection services, IConfiguration configuration
     // TODO: Add TransactionCommandBehavior
     //
 
-    services.AddMediator();
- 
+    services.AddMediator().AddTransient(typeof(IPipelineBehavior<,>), typeof(TransactionCommandBehavior<,>));
 
-  if (env.IsDevelopment())
+
+    if (env.IsDevelopment())
   {
     services.AddHostedService<DbInitializer>();
   }
