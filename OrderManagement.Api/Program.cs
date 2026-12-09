@@ -3,6 +3,8 @@ using System.Text.Json;
 using Mediator;
 using OrderManagement.Api.Util;
 using WorkLog.Api.Util;
+using OrderManagement.Dal;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -45,12 +47,14 @@ void ConfigureServices(IServiceCollection services, IConfiguration configuration
   //
   // TODO: Add OrderManagementContext
   //
+  var connectionString = configuration.GetConnectionString("OrderDbConnection");
+  services.AddDbContext<OrderManagementContext>(options => options.UseSqlServer(connectionString).EnableSensitiveDataLogging());
 
-  //
-  // TODO: Add TransactionCommandBehavior
-  //
-  
-  services.AddMediator();
+    //
+    // TODO: Add TransactionCommandBehavior
+    //
+
+    services.AddMediator();
  
 
   if (env.IsDevelopment())

@@ -7,7 +7,7 @@ using System.Text;
 
 namespace OrderManagement.Dal
 {
-    public class OrderManagementContext : DbContext
+    public class OrderManagementContext(DbContextOptions options) : DbContext(options)
     {
 
         public DbSet<Customer> Customers => Set<Customer>();
