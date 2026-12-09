@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using OrderManagement.Dtos;
 using Mediator;
 using OrderManagement.Logic.Contracts.Queries;
+using OrderManagement.Logic.Contracts.Commands;
 
 [Route("api/[controller]")]
 [ApiController]
@@ -37,10 +38,12 @@ public class CustomersController(IMediator mediator, ILogger<CustomersController
     }
 
   [HttpPost]
-  public Task<ActionResult<CustomerDto>> CreateCustomer(CustomerForCreationDto customer)
+  public async Task<ActionResult<CustomerDto>> CreateCustomer(CustomerForCreationDto customer)
   {
-    return Task.FromResult<ActionResult<CustomerDto>>(new StatusCodeResult(StatusCodes.Status501NotImplemented));
-  }
+    var newCustomer = await mediator.Send(new CreateCustomerCommand(customer));
+    return CreatedAtAction(actionName: nameof(GetCustomerById), routeValues: new { CustomerId = newCustomer.Id }, value: newCustomer);
+
+    }
 
   [HttpPut("{customerId}")]
   public Task<ActionResult> UpdateCustomer(Guid customerId, CustomerForUpdateDto customer)

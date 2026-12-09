@@ -21,8 +21,4 @@
     <ProjectReference Include="..\OrderManagement.Dtos\OrderManagement.Dtos.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Handlers\Commands\" />
-  </ItemGroup>
-
 </Project>
