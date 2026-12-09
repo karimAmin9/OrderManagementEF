@@ -12,6 +12,8 @@ namespace OrderManagement.Dal
 
         public DbSet<Customer> Customers => Set<Customer>();
 
+        public DbSet<Order> Orders => Set<Order>();
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             //modelBuilder.Entity<Customer>().ToTable("TBL_CUSTOMER").HasKey(c => c.Id);
