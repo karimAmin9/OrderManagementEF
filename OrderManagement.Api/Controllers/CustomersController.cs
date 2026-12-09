@@ -21,10 +21,20 @@ public class CustomersController(IMediator mediator, ILogger<CustomersController
   /// </summary>
   /// <param name="customerId">Unique ID of customer</param>
   [HttpGet("{customerId}")]
-  public Task<ActionResult<CustomerDto>> GetCustomerById([FromRoute] Guid customerId)
+  public async Task<ActionResult<CustomerDto>> GetCustomerById([FromRoute] Guid customerId)
   {
-    return Task.FromResult<ActionResult<CustomerDto>>(NotFound());
-  }
+        CustomerDto? customer = await mediator.Send(new FindCustomerByIdQuery(customerId));
+
+        if (customer is not null)
+        {
+            return customer;
+        }
+        else
+        {
+            return NotFound(StatusInfo.InvalidCustomerId(customerId));
+
+        }
+    }
 
   [HttpPost]
   public Task<ActionResult<CustomerDto>> CreateCustomer(CustomerForCreationDto customer)
