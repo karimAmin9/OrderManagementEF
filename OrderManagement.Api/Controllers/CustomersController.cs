@@ -3,16 +3,17 @@
 using Microsoft.AspNetCore.Mvc;
 using OrderManagement.Dtos;
 using Mediator;
+using OrderManagement.Logic.Contracts.Queries;
 
 [Route("api/[controller]")]
 [ApiController]
 [ApiConventionType(typeof(WebApiConventions))]
-public class CustomersController(ILogger<CustomersController> logger) : ControllerBase
+public class CustomersController(IMediator mediator, ILogger<CustomersController> logger) : ControllerBase
 {
   [HttpGet]
-  public Task<IEnumerable<CustomerDto>> GetCustomers(Rating? rating)
+  public async Task<IEnumerable<CustomerDto>> GetCustomers(Rating? rating)
   {
-    return Task.FromResult<IEnumerable<CustomerDto>>(new List<CustomerDto>());
+    return await mediator.Send(new FindCustomersQuery(rating));
   }
 
   /// <summary>
